@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allichay</title>
+<meta name="description" content="Ordena datos de campo y de laboratorio. Tu archivo no sale de tu computadora.">
+<link rel="icon" href="logo/allichay.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<style>
+@font-face {font-family:Ubuntu; font-weight:400; src:url(static/fuentes/ubuntu-400.woff2)}
+@font-face {font-family:Ubuntu; font-weight:700; src:url(static/fuentes/ubuntu-700.woff2)}
+body {margin:0}
+#espera {position:fixed; inset:0; z-index:9; display:grid; place-content:center; justify-items:center; gap:10px; padding:24px;
+  text-align:center; background:#fff; color:#23291d; font:300 18px/1.5 'Candara Light',Candara,Optima,'Segoe UI',Ubuntu,sans-serif}
+#espera p {margin:0; max-width:34em}
+#espera .en {color:#5d6653; font-size:15px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="espera" role="status">
+  <img src="logo/allichay.png" alt="Allichay" width="110">
+  <p id="aviso">Preparando Allichay… La primera vez puede tardar un par de minutos.</p>
+  <p class="en" id="aviso-en">Getting Allichay ready… The first time may take a couple of minutes.</p>
+  <noscript>Allichay necesita JavaScript. / Allichay needs JavaScript.</noscript>
+</div>
+<script type="module">
+// La app completa funciona dentro del navegador con stlite: no hay servidor y los datos no salen de la computadora.
+const ARCHIVOS = [
+  "app.py",
+  "allichay/__init__.py", "allichay/acierto.py", "allichay/cruces.py", "allichay/diseno.py", "allichay/forma.py", "allichay/ia.py",
+  "allichay/idioma.py", "allichay/juntar.py", "allichay/motor.py", "allichay/recorrido.py", "allichay/vista.py",
+  "allichay/forma.json", "allichay/muestra.json", "allichay/tablero.css", "allichay/tablero.html", "allichay/tablero.js",
+  "datos/columnas.xlsx", "logo/allichay.png",
+];
+const espera = document.getElementById("espera");
+const falla = e => {
+  console.error(e);
+  document.getElementById("aviso").textContent = "No se pudo abrir Allichay. Revisa tu conexión y recarga la página.";
+  document.getElementById("aviso-en").textContent = "Allichay could not open. Check your connection and reload the page.";
+};
+const mira = new MutationObserver(() => {
+  if (document.querySelector("#root .nombre, #root [data-testid=stException]")) { espera.remove(); mira.disconnect(); }
+});
+mira.observe(document.getElementById("root"), {childList: true, subtree: true});
+try {
+  const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js");
+  mount({
+    entrypoint: "app.py",
+    files: Object.fromEntries(ARCHIVOS.map(a => [a, { url: new URL(a, document.baseURI).href }])),
+    requirements: ["pandas", "openpyxl", "scikit-learn"],
+    idbfsMountpoints: ["/mnt"],  // lo aprendido se queda en este navegador
+    // Los mismos valores que .streamlit/config.toml
+    streamlitConfig: {
+      "server.maxUploadSize": 50,
+      "browser.gatherUsageStats": false,
+      "client.toolbarMode": "viewer",
+      "theme.base": "light",
+      "theme.primaryColor": "#3d6b1f",
+      "theme.backgroundColor": "#ffffff",
+      "theme.secondaryBackgroundColor": "#eef1e6",
+      "theme.textColor": "#23291d",
+      "theme.borderColor": "#e3e7da",
+      "theme.baseRadius": "8px",
+      "theme.showWidgetBorder": true,
+      "theme.font": "'Segoe UI Variable Text', 'Segoe UI', Ubuntu, sans-serif",
+      "theme.headingFont": "'Candara Light', Candara, Optima, 'Segoe UI', sans-serif",
+      "theme.dataframeHeaderBackgroundColor": "#f8f9f4",
+    },
+  }, document.getElementById("root"));
+} catch (e) { falla(e); }
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+.tablero {container-type:inline-size; font-family:"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color:#23291d}
+.lienzo {position:relative; overflow:hidden; touch-action:pan-y; cursor:ew-resize; user-select:none}
+.lienzo > div {position:absolute; left:0; top:0; box-sizing:border-box}
+.regla {display:grid; place-items:center; font-size:.8em; color:#5a6350; background:#f1f4ea; opacity:var(--ida)}
+.hueco {background:#fff; box-shadow:0 0 0 1px #e3e7da; opacity:var(--ida)}
+.hueco.final {opacity:var(--fin)}
+.ficha {display:grid; align-items:center; padding:0 .55em; background:#fff; white-space:nowrap; overflow:hidden; will-change:transform; box-shadow:0 0 0 1px #e3e7da}
+.ficha .t {grid-area:1/1; overflow:hidden; text-overflow:ellipsis}
+.ficha:not(.sobra) {background:color-mix(in srgb, var(--tono) 7%, #fff); color:#23291d}
+.ficha.cabeza {background:color-mix(in srgb, var(--tono) 14%, #fff); color:color-mix(in srgb, var(--tono) calc(80% * var(--u)), #23291d); font-weight:600; box-shadow:0 0 0 1px #e3e7da, inset 0 -2px color-mix(in srgb, var(--tono) calc(100% * var(--u)), transparent)}
+.ficha.cabeza .t:last-child {white-space:normal; line-height:1.1; overflow-wrap:break-word; font-size:.93em}
+.ficha.doble {z-index:1}
+.ficha.duda {background:#fbe9e6; color:#b52d1c; font-weight:600}
+.ficha.sobra {color:#5a6350}
+.ficha.quitada {text-decoration:line-through #b52d1c 1px}
+.mando {display:grid; grid-template-columns:1fr auto; gap:8px 24px; align-items:center; margin-bottom:20px}
+.mando > button {grid-area:1 / 2; font:400 18px Candara, Optima, "Segoe UI", sans-serif; min-width:104px; min-height:42px; border:1px solid #b9c7a9; border-radius:99px; background:#fff; color:#2c5015; cursor:pointer}
+.mando > button:hover {background:#f1f4ea; border-color:#3d6b1f}
+.frase {grid-area:1 / 1; color:#2c5015; font:300 27px/1.2 "Candara Light", Candara, Optima, "Segoe UI Light", "Segoe UI", sans-serif; min-height:1.2em; font-variant-numeric:lining-nums}
+.linea {grid-column:1 / 3; display:flex; align-items:center; gap:14px}
+.punta {flex:none; min-height:36px; padding:0 2px; border:0; background:none; font:400 17px Candara, Optima, "Segoe UI", sans-serif; color:#5f6856; cursor:pointer}
+.punta:hover {color:#2c5015; text-decoration:underline; text-underline-offset:4px}
+.punta[aria-pressed=true] {color:#2c5015; font-weight:600}
+@container (max-width:560px) {
+  .mando {gap:8px 14px}
+  .mando > button {min-width:92px; min-height:44px}
+  .frase {font-size:22px}
+  .linea {gap:10px}
+}
+.mando input {flex:1 1 auto; min-width:0; -webkit-appearance:none; appearance:none; width:100%; height:28px; margin:0; background:none; cursor:ew-resize}
+.mando input::-webkit-slider-runnable-track {height:2px; background:linear-gradient(90deg, #3d6b1f var(--p), #e3e7da var(--p))}
+.mando input::-webkit-slider-thumb {-webkit-appearance:none; width:18px; height:18px; margin-top:-8px; border-radius:50%; background:#3d6b1f; border:0}
+.mando input::-moz-range-track {height:2px; background:#e3e7da}
+.mando input::-moz-range-progress {height:2px; background:#3d6b1f}
+.mando input::-moz-range-thumb {width:18px; height:18px; border-radius:50%; background:#3d6b1f; border:0}
+.mando :focus-visible {outline:3px solid #a06800; outline-offset:3px}

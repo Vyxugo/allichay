@@ -1,0 +1,33 @@
+{
+ "base": -1.4560927644581036,
+ "pesos": {
+  "tipos_por_fila": 1.8407040565458832,
+  "escala_por_columna": 1.2986453738094579,
+  "ancha": 1.8138994978035174,
+  "nombres_unicos": 0.8312142811683553,
+  "nombres_texto": 0.3112959900565662,
+  "cabecera_numeros": -0.14182321970155898,
+  "cabecera_tiempo": -0.02577629867297719,
+  "mezcla_columnas": 0.4655316960255672
+ },
+ "media": {
+  "tipos_por_fila": -0.0066894262966091895,
+  "escala_por_columna": 0.006509090964620787,
+  "ancha": -0.13735068594482083,
+  "nombres_unicos": 0.8978940069021658,
+  "nombres_texto": 0.8009027036464581,
+  "cabecera_numeros": 0.16707525657491895,
+  "cabecera_tiempo": 0.0715933461984429,
+  "mezcla_columnas": 0.09974195316203963
+ },
+ "desvio": {
+  "tipos_por_fila": 0.24308919960959824,
+  "escala_por_columna": 0.7709089690074867,
+  "ancha": 2.002784812023107,
+  "nombres_unicos": 0.2660873460903266,
+  "nombres_texto": 0.3889871272751068,
+  "cabecera_numeros": 0.3639472329493493,
+  "cabecera_tiempo": 0.2471478455858939,
+  "mezcla_columnas": 0.15084999255723416
+ }
+}

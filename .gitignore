@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.pytest_cache/
+# Datos de usuarios e investigadores: no se publican
+aprendido.jsonl
+datos/*
+!datos/columnas.xlsx
+Rplots.pdf
+
+/*.xlsx
+/*.zip
+allichay/modelo.*
+.streamlit/secrets.toml

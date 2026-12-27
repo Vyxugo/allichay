@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="60 0 510 505" width="1530" height="1515">
+<!-- Dibujo propio: una persona inca acomoda su cosecha en casillas. -->
+<defs>
+<filter id="mano" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter>
+<g id="maiz"><path d="M-6 21C-15 8-13-12 0-23C13-12 15 8 6 21Z"/><path d="M-10-6H10M-12 3H12M-10 12H10M-4-18V20M4-18V20" stroke-width="2.6"/><path d="M-6 21C-16 17-19 7-18 0M6 21C16 17 19 7 18 0"/></g>
+<g id="papa"><path d="M-20 3C-22-12-7-18 4-14C18-13 25 0 18 11C9 20-16 19-20 3Z"/><path d="M-8-3l3 2M5-6l3 2M8 6l3 1M-5 9l3 1" stroke-width="3.4"/></g>
+<g id="frijol"><path d="M-17-6C-13-20 14-19 18-4C20 10 6 16 1 8C-2 3-6 5-9 9C-17 11-20 3-17-6Z"/><path d="M-2 5C0 1 5 1 7 4" stroke-width="2.6"/></g>
+</defs>
+<g filter="url(#mano)" fill="#ffe701" stroke="#16130f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M197 60C178 50 164 32 160 10C182 18 200 36 206 58ZM204 60C198 40 202 20 214 4C224 22 224 42 215 59Z"/><path d="M168 20C182 32 194 46 201 58M213 14C211 30 210 46 209 58M172 32L180 31M181 43L190 41M208 28L215 33M206 42L215 46" stroke-width="3.6"/>
+<path d="M172 384C171 414 168 442 166 466L160 482H214C212 474 200 471 192 466C195 440 198 412 199 384Z"/>
+<path d="M218 384C221 414 223 442 224 466L219 485H280C276 475 262 472 250 466C250 440 250 412 249 384Z"/>
+<path d="M164 474L200 478M223 476L262 479" stroke-width="4"/>
+<path d="M192 128C193 142 190 150 184 156H232C224 150 222 142 223 130Z"/>
+<path d="M183 154C166 158 154 168 150 184C142 250 138 318 136 386C178 394 222 394 266 386C262 318 256 250 249 184C246 168 240 158 232 154C218 166 198 166 183 154Z"/>
+<path d="M144 262C178 268 220 268 256 262M143 276C178 282 220 282 257 276" stroke-width="4"/>
+<path d="M138 350C178 357 222 357 264 350" stroke-width="4"/>
+<path d="M139 380L155 358L171 384L187 360L203 385L219 360L235 383L250 358L264 380" stroke-width="4" fill="none"/>
+<path d="M236 70C240 78 243 84 252 98C251 102 246 103 243 104C245 108 246 110 243 113C245 118 243 121 241 123C242 131 236 137 226 137C214 138 204 134 198 126L186 80Z"/>
+<path d="M174 74C162 92 160 118 166 142C178 146 192 143 199 137C196 128 202 122 204 112C204 98 200 88 203 78Z" fill="#16130f"/>
+<path d="M170 62C190 54 216 53 237 59L238 74C216 69 192 71 172 79Z"/><path d="M184 58L190 73M200 56L206 71M216 56L222 70" stroke-width="3.6"/>
+<circle cx="204" cy="116" r="9"/><path d="M224 87C228 84 233 84 237 87M229 90L233 90M236 116L243 114" stroke-width="4"/>
+<path d="M330 252H549V482H330ZM403 252V482M476 252V482M330 329H549M330 406H549"/>
+<path d="M174 176C184 168 200 170 208 182C226 208 250 220 276 218C294 214 306 206 320 200C330 197 340 202 338 210C334 220 316 226 304 236C286 250 254 254 232 246C204 236 182 214 174 196Z"/>
+<path d="M196 226C202 218 210 212 214 200" stroke-width="4"/>
+<path d="M318 156H378V216H318Z"/><path d="M322 202C330 199 340 202 338 210C335 216 328 219 320 223" />
+</g>
+<g filter="url(#mano)" fill="none" stroke="#16130f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<use xlink:href="#maiz" transform="translate(349 185) scale(.92)"/>
+<use xlink:href="#maiz" transform="translate(366 368)"/><use xlink:href="#maiz" transform="translate(366 445)"/>
+<use xlink:href="#papa" transform="translate(440 291)"/><use xlink:href="#papa" transform="translate(440 368) rotate(20)"/><use xlink:href="#papa" transform="translate(440 445) rotate(-14)"/>
+<use xlink:href="#frijol" transform="translate(513 291)"/><use xlink:href="#frijol" transform="translate(513 368) rotate(-16)"/><use xlink:href="#frijol" transform="translate(513 445) rotate(14)"/>
+<path d="M96 488C150 484 190 490 300 487M108 488L102 476M118 488L122 475M126 488L134 480" />
+</g></svg>

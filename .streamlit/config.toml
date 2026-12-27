@@ -1,0 +1,35 @@
+[server]
+address = "localhost"
+maxUploadSize = 50
+enableStaticServing = true
+# Vigilar los archivos frena cada visita unos 5 segundos. Al programar: --server.fileWatcherType=auto
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "light"
+primaryColor = "#3d6b1f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef1e6"
+textColor = "#23291d"
+borderColor = "#e3e7da"
+baseRadius = "8px"
+showWidgetBorder = true
+font = "'Segoe UI Variable Text', 'Segoe UI', Ubuntu, sans-serif"
+headingFont = "'Candara Light', Candara, Optima, 'Segoe UI', sans-serif"
+dataframeHeaderBackgroundColor = "#f8f9f4"
+
+[[theme.fontFaces]]
+family = "Ubuntu"
+url = "app/static/fuentes/ubuntu-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Ubuntu"
+url = "app/static/fuentes/ubuntu-700.woff2"
+weight = 700
